@@ -2,245 +2,204 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Staywith</title>
-<meta name="description" content="머무는 숙소를 선택하세요.">
-<meta property="og:title" content="Staywith">
-<meta property="og:description" content="Moment Seoul · Daechi Stay · Yeonjeong guest guides">
-<meta property="og:image" content="https://asanstay.com/img/moment.jpg">
-<meta name="theme-color" content="#F7F7F5">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아산스테이 | 아산 감성 독채 4곳</title>
+<meta name="description" content="아산을 가장 잘 아는 동네 숙소, 아산스테이. 아산스테이(한옥독채)·스테이온양·스테이엘·월랑스테이 감성 독채 4곳. 네이버 예약으로 바로 연결됩니다.">
+<meta property="og:title" content="아산스테이 | 아산 감성 독채 4곳">
+<meta property="og:description" content="아산을 가장 잘 아는 동네 숙소. 가족·친구와 함께 보내는 아산의 하루.">
+<meta property="og:image" content="https://asanstay.com/asan-1.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#161a18; --sub:#3f4542; --line:#DCDDD8; --bg:#F7F7F5;
-    --gutter:clamp(16px, 4vw, 48px);
-  }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","PingFang SC","PingFang TC","Microsoft YaHei","Malgun Gothic",sans-serif;
-    font-size:16px;line-height:1.55;letter-spacing:-.005em;font-weight:500;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  a:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+:root{--bg:#f4efe6;--ink:#1c1916;--mute:#7b7168;--line:#dcd3c5;--dark:#1c1916;--cream:#f4efe6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Noto Serif KR","Malgun Gothic",serif;font-weight:300}
+.serif{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
+a{color:inherit;text-decoration:none}
+.draft{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;background:#1c1916;color:#fff;font:12px/1 sans-serif;padding:8px 14px;border-radius:99px;opacity:.92;white-space:nowrap}
+header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;color:#fff;transition:.3s}
+header.solid{background:rgba(244,239,230,.96);color:var(--ink);padding:12px 4vw;border-bottom:1px solid var(--line)}
+.logo{font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:26px;font-size:13px;letter-spacing:.05em}
+.view{display:none}.view.on{display:block}
 
-  .top{display:flex;align-items:center;justify-content:space-between;padding:14px var(--gutter);max-width:1440px;margin:0 auto}
-  .mark{font-size:21px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
-  .lang{position:relative}
-  .lang-cur{display:grid;place-items:center;width:58px;height:40px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
-  .lang svg{display:block;width:28px;height:19px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
-  .lang-menu{display:none;position:absolute;right:0;top:calc(100% + 8px);z-index:20;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.14)}
-  .lang.open .lang-menu{display:block}
-  .lang-menu button{display:grid;place-items:center;width:64px;height:48px;border:0;border-radius:10px;background:transparent;cursor:pointer;padding:0}
-  .lang-menu button svg{width:32px;height:21px}
-  .lang-menu button.on{background:#F1EFEA}
+/* ===== 첫 화면: 세로 4칸 ===== */
+.split{display:flex;height:100vh;min-height:560px}
+.panel{position:relative;flex:1;overflow:hidden;color:#fff;cursor:pointer;transition:flex .6s cubic-bezier(.2,.7,.2,1);border-right:1px solid rgba(255,255,255,.25);display:block}
+.panel:last-child{border:0}
+.panel .bg{position:absolute;inset:0;background:#444 center/cover;transition:transform .8s}
+.panel:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(15,10,6,.78),rgba(15,10,6,.12) 55%,rgba(15,10,6,.25));transition:.4s}
+.panel .tx{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 22px 8vh}
+.panel .no{font-size:13px;letter-spacing:.2em;opacity:.8;margin-bottom:8px}
+.panel h2{font-weight:400;font-size:clamp(24px,2.6vw,36px);margin:0 0 6px;line-height:1.2}
+.panel .sub{font-size:13px;opacity:.9;line-height:1.6;max-width:300px}
+.panel .go{display:inline-block;margin-top:14px;font-size:13px;border-bottom:1px solid rgba(255,255,255,.8);padding-bottom:2px;opacity:.85}
+.panel .hd{position:absolute;top:0;left:0;right:0;z-index:2}
+.split:hover .panel{flex:.8}
+.split .panel:hover{flex:1.7}
+.split .panel:hover .bg{transform:scale(1.05)}
+.headline{position:absolute;z-index:6;left:4vw;top:50%;transform:translateY(-110%);color:#fff;pointer-events:none;max-width:60vw}
+.headline h1{font-weight:400;font-size:clamp(28px,4vw,54px);line-height:1.2;margin:0 0 10px;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.headline h1 i{font-style:italic}
+.headline p{margin:0;font-size:14px;opacity:.92;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.home-wrap{position:relative}
 
-  .intro{padding:clamp(10px,2.5vw,36px) var(--gutter) clamp(16px,2.5vw,32px);max-width:1440px;margin:0 auto}
-  .intro h1{margin:0;font-weight:500;font-size:clamp(34px,6vw,76px);line-height:1;letter-spacing:-.035em}
-  .intro h1 span{display:block}
-  .intro h1 span + span{color:#5b615e}
-  .intro p{margin:clamp(10px,1.6vw,18px) 0 0;font-size:clamp(14px,1.4vw,17px);color:var(--sub);max-width:34em}
+/* ===== 이어지는 아래 구역 ===== */
+section{padding:84px 4vw}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:30px;gap:12px}
+.sh h2{font-size:clamp(28px,3.6vw,42px);font-weight:400;margin:0}
+.sh h2 i{font-style:italic}.sh small{color:var(--mute);font-size:13px}
+.day{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.day div{padding:22px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day b{display:block;font-weight:400;font-size:20px;margin-bottom:4px}
+.day span{font-size:13px;color:var(--mute)}
+.cta{background:var(--dark);color:var(--cream);padding:90px 4vw}
+.cta h2{font-weight:300;font-size:clamp(32px,5vw,60px);line-height:1.2;margin:0 0 24px}
+.coupon{font-size:12.5px;color:var(--mute);margin-top:12px;line-height:1.6}
+.cta .coupon{color:#b9afa3}
+footer{background:var(--dark);color:#b9afa3;padding:0 4vw 70px;font-size:12.5px;line-height:1.9}
+footer .in{border-top:1px solid #3a342d;padding-top:26px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.btn{display:inline-block;min-height:46px;padding:12px 22px;border:1px solid var(--ink);font-size:14px;text-align:center}
+.btn.n{background:var(--ink);color:var(--cream)}
+.cta .btn{border-color:var(--cream);color:var(--cream)}.cta .btn.n{background:var(--cream);color:var(--ink)}
 
-  .stays{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.6vw,24px);padding:0 var(--gutter);max-width:1440px;margin:0 auto}
-  .stay{display:flex;flex-direction:column;min-width:0}
-  .stay figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:var(--line);aspect-ratio:16/10}
-  .stay figure a{display:block;height:100%}
-  .stay img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-  .stay figure a:hover img{transform:scale(1.025)}
-  .stay .body{padding:14px 2px 0;display:flex;flex-direction:column;flex:1}
-  .stay h2{margin:0;font-size:clamp(18px,2vw,26px);font-weight:700;letter-spacing:-.02em;line-height:1.2;display:flex;align-items:center;gap:8px}
-  .stay h2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto}
-  .stay .area{margin:4px 0 0;font-size:13.5px;color:var(--sub)}
-  .stay .tag{margin:10px 0 0;font-size:16px;font-weight:600;line-height:1.45}
-  .stay ul{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--sub)}
-  .stay li + li{margin-top:1px}
-  .actions{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:999px;
-    font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap}
-  .btn.main{background:var(--c);color:#fff}
-  .btn.main:hover{filter:brightness(1.08)}
-  .btn.line{border:1px solid #c9cbc5;background:#fff}
-  .btn.line:hover{border-color:var(--sub)}
+/* ===== 숙소 상세 ===== */
+.shero{position:relative;height:88vh;min-height:480px;background:#444 center/cover;color:#fff;display:flex;align-items:flex-end}
+.shero:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,6,.7),rgba(15,10,6,.05) 60%)}
+.shero .in{position:relative;padding:0 4vw 8vh}
+.shero .k{font-size:13px;letter-spacing:.16em;opacity:.85;margin-bottom:8px}
+.shero h1{font-weight:400;font-size:clamp(34px,5.4vw,64px);margin:0 0 8px;line-height:1.15}
+.shero p{margin:0;max-width:520px;opacity:.92}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.facts div{padding:28px 4vw;border-right:1px solid var(--line)}.facts div:last-child{border:0}
+.facts b{display:block;font-size:26px;font-weight:400;line-height:1.2}.facts span{font-size:13px;color:var(--mute)}
+.intro{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start}
+.intro .q{font-size:clamp(28px,3.6vw,44px);font-style:italic;font-weight:400;line-height:1.25;margin:0}
+.intro p{margin:0 0 14px;color:#4a423b}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:0 4vw 80px}
+.gal div{background:#999 center/cover;aspect-ratio:4/3}
+.gal div:nth-child(1){grid-column:span 4;grid-row:span 2;aspect-ratio:auto;min-height:340px}
+.gal div:nth-child(2),.gal div:nth-child(3){grid-column:span 2}
+.gal div:nth-child(n+4){grid-column:span 2}
+.book{background:var(--dark);color:var(--cream);padding:80px 4vw}
+.book h2{font-weight:300;font-size:clamp(30px,4vw,48px);margin:0 0 22px;line-height:1.2}
+.bk{display:flex;gap:10px;flex-wrap:wrap}
+.book .btn{border-color:var(--cream);color:var(--cream)}.book .btn.n{background:var(--cream);color:var(--ink)}
+.book .coupon{color:#b9afa3}
+.more{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.more a{position:relative;aspect-ratio:16/9;background:#444 center/cover;color:#fff;display:flex;align-items:flex-end;padding:18px}
+.more a:before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,6,.7),rgba(15,10,6,.1))}
+.more a span{position:relative;font-size:20px}
+.back{display:inline-block;margin:0 0 18px;font-size:13px;color:var(--mute)}
 
-  .foot{max-width:1440px;margin:clamp(48px,7vw,96px) auto 0;padding:24px var(--gutter) calc(32px + env(safe-area-inset-bottom));
-    border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;font-size:14px;color:var(--sub)}
-  .foot .slogan{color:var(--ink);font-weight:700;font-size:18px;letter-spacing:-.01em}
-  .foot dl{margin:0;display:grid;grid-template-columns:auto auto;gap:4px 18px}
-  .foot dd{margin:0;color:var(--ink);font-weight:600}
-
-  /* 휴대폰: 첫 화면에 숙소 세 곳이 모두 보이게 — 사진(왼쪽, 3:2 원본 비율로 잘림 없이) + 이름·버튼(오른쪽) */
-  @media (max-width:700px){
-    .top{padding-top:10px;padding-bottom:8px}
-    .intro{padding-top:4px;padding-bottom:14px}
-    .intro h1{font-size:30px}
-    .intro p{margin-top:8px;font-size:13.5px}
-    .stays{grid-template-columns:1fr;gap:12px}
-    .stay{flex-direction:row;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
-    .stay:last-child{border-bottom:0}
-    .stay figure{flex:0 0 46%;aspect-ratio:3/2;border-radius:6px}
-    .stay .body{padding:0;flex:1;min-width:0}
-    .stay h2{font-size:17px;gap:6px}
-    .stay h2::before{width:7px;height:7px}
-    .stay .area{font-size:12px;margin-top:2px}
-    .stay .tag,.stay ul{display:none}
-    .actions{flex-direction:column;gap:6px;padding-top:8px}
-    .btn{width:100%;min-height:34px;font-size:13px;padding:0 8px}
-  }
-  /* 컴퓨터(넓은 화면): 화면 폭을 넓게 쓰고 글씨·버튼을 화면에 맞춰 크게 */
-  @media (min-width:1000px){
-    :root{--gutter:clamp(48px,5vw,96px)}
-    .top,.intro,.stays,.foot{max-width:1760px}
-    .top{padding-top:28px;padding-bottom:28px}
-    .mark{font-size:clamp(26px,1.8vw,32px)}
-    .lang-cur{width:66px;height:46px}
-    .lang-cur svg{width:32px;height:21px}
-    .intro{padding-top:clamp(32px,3vw,56px);padding-bottom:clamp(36px,3vw,56px)}
-    .intro h1{font-size:clamp(72px,6.4vw,124px)}
-    .intro p{font-size:clamp(19px,1.45vw,26px);margin-top:26px;max-width:none}
-    .stays{gap:clamp(36px,3vw,64px)}
-    .stay figure{aspect-ratio:3/2;border-radius:8px}
-    .stay .body{padding-top:26px}
-    .stay h2{font-size:clamp(30px,2.3vw,42px);gap:14px}
-    .stay h2::before{width:12px;height:12px}
-    .stay .area{font-size:clamp(16px,1.15vw,20px);margin-top:8px}
-    .stay .tag{font-size:clamp(20px,1.55vw,28px);margin-top:16px}
-    .stay ul{font-size:clamp(17px,1.25vw,22px);line-height:1.75;margin-top:18px;padding-top:18px}
-    .actions{padding-top:28px;gap:14px}
-    .btn{min-height:clamp(54px,3.6vw,66px);padding:0 clamp(26px,2vw,38px);font-size:clamp(16px,1.2vw,20px)}
-    .foot{font-size:clamp(15px,1.05vw,18px)}
-    .foot .slogan{font-size:clamp(20px,1.5vw,26px)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .stay img{transition:none}
-    .stay figure a:hover img{transform:none}
-  }
+@media(max-width:820px){
+  .nav a{display:none}
+  .split{flex-direction:column;height:100svh}
+  .panel{border-right:0;border-bottom:1px solid rgba(255,255,255,.3)}
+  .split:hover .panel,.split .panel:hover{flex:1}
+  .panel .tx{padding:0 18px 16px;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+  .panel .sub{display:none}.panel .no{display:none}.panel .go{margin-top:4px}
+  .panel h2{font-size:22px;margin:0}
+  .headline{display:none}
+  .split:after{display:none}
+  .home-wrap{display:flex;flex-direction:column;height:100svh}
+  .mhead{display:block!important}
+  .split{flex:1;height:auto;min-height:0}
+  section{padding:56px 5vw}
+  .day{grid-template-columns:1fr 1fr}
+  .facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line);padding:18px 5vw}
+  .intro{grid-template-columns:1fr;gap:20px}
+  .gal{grid-template-columns:1fr 1fr;padding:0 5vw 56px}
+  .gal div:nth-child(1){grid-column:span 2;min-height:0;aspect-ratio:4/3}
+  .gal div:nth-child(n+2){grid-column:span 1}
+  .more{grid-template-columns:1fr}
+  .shero{height:70vh}
+}
+.mhead{display:none;background:#1c1916;padding:74px 5vw 16px;color:#fff}
+.split:after{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:46%;background:linear-gradient(to bottom,rgba(15,10,6,.55),rgba(15,10,6,0));pointer-events:none}
+.split{position:relative}
+.mhead h1{font-weight:400;font-size:24px;line-height:1.25;margin:0}
 </style>
 </head>
 <body>
-<header class="top">
-  <a class="mark" href="/">Staywith</a>
-  <div class="lang" id="langsel">
-    <button type="button" class="lang-cur" id="langcur" aria-label="Language" aria-haspopup="true"></button>
-    <div class="lang-menu" role="menu"><button type="button" role="menuitemradio" data-l="ko" aria-label="한국어" title="한국어"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><g transform="rotate(33.69 15 10)"><path d="M10 10a5 5 0 0 1 10 0z" fill="#CD2E3A"/><path d="M10 10a5 5 0 0 0 10 0z" fill="#0047A0"/><circle cx="12.5" cy="10" r="2.5" fill="#CD2E3A"/><circle cx="17.5" cy="10" r="2.5" fill="#0047A0"/></g><g transform="rotate(33.690067525979785 5.3 3.6)" fill="#000"><rect x="3.20" y="1.2000000000000002" width="0.75" height="4.8"/><rect x="4.50" y="1.2000000000000002" width="0.75" height="4.8"/><rect x="5.80" y="1.2000000000000002" width="0.75" height="4.8"/></g><g transform="rotate(33.690067525979785 24.7 16.4)" fill="#000"><rect x="22.60" y="13.999999999999998" width="0.75" height="4.8"/><rect x="23.90" y="13.999999999999998" width="0.75" height="4.8"/><rect x="25.20" y="13.999999999999998" width="0.75" height="4.8"/></g><g transform="rotate(-33.690067525979785 24.7 3.6)" fill="#000"><rect x="22.60" y="1.2000000000000002" width="0.75" height="4.8"/><rect x="23.90" y="1.2000000000000002" width="0.75" height="4.8"/><rect x="25.20" y="1.2000000000000002" width="0.75" height="4.8"/></g><g transform="rotate(-33.690067525979785 5.3 16.4)" fill="#000"><rect x="3.20" y="13.999999999999998" width="0.75" height="4.8"/><rect x="4.50" y="13.999999999999998" width="0.75" height="4.8"/><rect x="5.80" y="13.999999999999998" width="0.75" height="4.8"/></g></svg></button><button type="button" role="menuitemradio" data-l="en" aria-label="English" title="English"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><rect y="0.00" width="30" height="1.54" fill="#B22234"/><rect y="3.08" width="30" height="1.54" fill="#B22234"/><rect y="6.15" width="30" height="1.54" fill="#B22234"/><rect y="9.23" width="30" height="1.54" fill="#B22234"/><rect y="12.31" width="30" height="1.54" fill="#B22234"/><rect y="15.38" width="30" height="1.54" fill="#B22234"/><rect y="18.46" width="30" height="1.54" fill="#B22234"/><rect width="13" height="10.77" fill="#3C3B6E"/><circle cx="1.40" cy="1.50" r="0.5" fill="#fff"/><circle cx="3.95" cy="1.50" r="0.5" fill="#fff"/><circle cx="6.50" cy="1.50" r="0.5" fill="#fff"/><circle cx="9.05" cy="1.50" r="0.5" fill="#fff"/><circle cx="11.60" cy="1.50" r="0.5" fill="#fff"/><circle cx="1.40" cy="4.10" r="0.5" fill="#fff"/><circle cx="3.95" cy="4.10" r="0.5" fill="#fff"/><circle cx="6.50" cy="4.10" r="0.5" fill="#fff"/><circle cx="9.05" cy="4.10" r="0.5" fill="#fff"/><circle cx="11.60" cy="4.10" r="0.5" fill="#fff"/><circle cx="1.40" cy="6.70" r="0.5" fill="#fff"/><circle cx="3.95" cy="6.70" r="0.5" fill="#fff"/><circle cx="6.50" cy="6.70" r="0.5" fill="#fff"/><circle cx="9.05" cy="6.70" r="0.5" fill="#fff"/><circle cx="11.60" cy="6.70" r="0.5" fill="#fff"/><circle cx="1.40" cy="9.30" r="0.5" fill="#fff"/><circle cx="3.95" cy="9.30" r="0.5" fill="#fff"/><circle cx="6.50" cy="9.30" r="0.5" fill="#fff"/><circle cx="9.05" cy="9.30" r="0.5" fill="#fff"/><circle cx="11.60" cy="9.30" r="0.5" fill="#fff"/></svg></button><button type="button" role="menuitemradio" data-l="ja" aria-label="日本語" title="日本語"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#BC002D"/></svg></button><button type="button" role="menuitemradio" data-l="zh" aria-label="简体中文" title="简体中文"><svg viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" fill="#DE2910"/><polygon fill="#FFDE00" points="5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07"/><polygon fill="#FFDE00" points="9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35"/><polygon fill="#FFDE00" points="11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27"/><polygon fill="#FFDE00" points="11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13"/><polygon fill="#FFDE00" points="9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98"/></svg></button></div>
-  </div>
+<header id="hd">
+  <a class="logo serif" href="#/">Asan Stay</a>
+  <div class="nav"><a href="#/">숙소 4곳</a><a href="#/book">예약 안내</a></div>
 </header>
 
-<main>
-  <section class="intro">
-    <h1><span>Your home in Seoul.</span><span>Live like a local.</span></h1>
-    <p data-t="intro">머무는 숙소를 선택하세요.</p>
-  </section>
-
-  <section class="stays">
-    <article class="stay" style="--c:#C8402A">
-      <figure><a href="https://momentseoul.vercel.app/"><img src="img/moment.jpg" alt="Moment Seoul"></a></figure>
-      <div class="body">
-        <h2>Moment Seoul</h2>
-        <p class="area" data-t="m_area">서울 송파구, 잠실</p>
-        <p class="tag" data-t="m_tag">그림이 걸린, 갤러리 같은 집.</p>
-        <ul>
-          <li data-t="m_f1">삼전역 도보 10분</li>
-          <li data-t="m_f2">최대 8명, 퀸베드 4개</li>
-          <li data-t="m_f3">무료 주차 1대</li>
-          <li data-t="m_f4">세탁기·건조기 자유 이용</li>
-        </ul>
-        <div class="actions">
-          <a class="btn main" href="https://momentseoul.vercel.app/" data-t="guide">숙소 안내 보기</a>
-          <a class="btn line" href="https://www.airbnb.co.kr/rooms/1483206443380978308" target="_blank" rel="noopener" data-t="airbnb">에어비앤비에서 보기</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="stay" style="--c:#2F5D55">
-      <figure><a href="https://daechistay.vercel.app/"><img src="img/daechi.jpg" alt="Daechi Stay" loading="lazy"></a></figure>
-      <div class="body">
-        <h2>Daechi Stay</h2>
-        <p class="area" data-t="d_area">서울 강남구, 대치동</p>
-        <p class="tag" data-t="d_tag">강남의 모든 일정이 가까워지는 곳.</p>
-        <ul>
-          <li data-t="d_f1">한티역 도보 10분</li>
-          <li data-t="d_f2">최대 6명, 퀸베드 3개</li>
-          <li data-t="d_f3">인근 유료주차장 이용</li>
-          <li data-t="d_f4">장기 투숙 혜택</li>
-        </ul>
-        <div class="actions">
-          <a class="btn main" href="https://daechistay.vercel.app/" data-t="guide">숙소 안내 보기</a>
-          <a class="btn line" href="https://www.airbnb.co.kr/rooms/1134796974911308462" target="_blank" rel="noopener" data-t="airbnb">에어비앤비에서 보기</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="stay" style="--c:#8A5A3B">
-      <figure><a href="https://yeonjeong.vercel.app/"><img src="img/yeonjeong.jpg" alt="Yeonjeong" loading="lazy"></a></figure>
-      <div class="body">
-        <h2>Yeonjeong</h2>
-        <p class="area" data-t="y_area">서울 관악구, 신림동</p>
-        <p class="tag" data-t="y_tag">서울의 하루가 따뜻하게 머무는 곳.</p>
-        <ul>
-          <li data-t="y_f1">당곡역 도보 7분 · 신림역 도보 10분</li>
-          <li data-t="y_f2">최대 6명, 침대 3개 + 소파베드</li>
-          <li data-t="y_f3">인근 유료·공영 주차장 이용</li>
-          <li data-t="y_f4">전용 출입구 · 짐 보관 가능</li>
-        </ul>
-        <div class="actions">
-          <a class="btn main" href="https://yeonjeong.vercel.app/" data-t="guide">숙소 안내 보기</a>
-          <a class="btn line" href="https://www.airbnb.co.kr/rooms/1770635884658186381" target="_blank" rel="noopener" data-t="airbnb">에어비앤비에서 보기</a>
-        </div>
-      </div>
-    </article>
-  </section>
-</main>
-
-<footer class="foot">
-  <div>
-    <div class="slogan">Staywith</div>
-    <div data-t="contact">문의는 예약하신 사이트의 메시지로 보내 주세요.</div>
+<!-- ========== 홈 ========== -->
+<div id="v-home" class="view on">
+  <div class="home-wrap">
+    <div class="headline"><h1 class="serif">아산을 가장 잘 아는<br><i>동네 숙소</i></h1><p>아산 감성 독채 4곳 · 마음에 드는 집으로 들어가 보세요</p></div>
+    <div class="mhead"><h1 class="serif">아산을 가장 잘 아는<br><i>동네 숙소</i></h1></div>
+    <div class="split">
+      <a class="panel" href="#/asan"><div class="bg" style="background-image:url(asan-1.jpg)"></div><div class="tx"><div class="no serif">01</div><h2 class="serif">아산스테이</h2><div class="sub">서까래가 드러난 한옥 감성 독채</div><span class="go">들어가기 →</span></div></a>
+      <a class="panel" href="#/onyang"><div class="bg" style="background-image:url(onyang-main.jpg)"></div><div class="tx"><div class="no serif">02</div><h2 class="serif">스테이온양</h2><div class="sub">온양온천 10분, 호텔식 침구의 감성 독채</div><span class="go">들어가기 →</span></div></a>
+      <a class="panel" href="#/stayel"><div class="bg" style="background-image:url(stayel-2.jpg);background-position:56% center"></div><div class="tx"><div class="no serif">03</div><h2 class="serif">스테이엘</h2><div class="sub">햇살 가득한 신축 독채, 마당</div><span class="go">들어가기 →</span></div></a>
+      <a class="panel" href="#/wollang"><div class="bg" style="background-image:url(wollang-main.jpg);background-position:53% center"></div><div class="tx"><div class="no serif">04</div><h2 class="serif">월랑스테이</h2><div class="sub">월랑저수지 옆 조용한 독채, 마당</div><span class="go">들어가기 →</span></div></a>
+    </div>
   </div>
-  <dl>
-    <dt>Host</dt><dd>JAY</dd>
-  </dl>
-</footer>
+  <div class="cta" id="book">
+    <h2 class="serif">다음 주말은<br>아산에서.</h2>
+    <a class="btn n" href="#/">숙소 4곳 보기</a> <a class="btn" href="https://www.instagram.com/stay_asan/">DM 문의</a>
+    <div class="coupon">평일 여행엔 네이버 예약 2만원 할인쿠폰도 챙기세요 (플레이스에서 알림받기 후 다운로드)</div>
+  </div>
+</div>
+
+<!-- ========== 숙소 상세(자바스크립트로 채움) ========== -->
+<div id="v-stay" class="view"></div>
+
+<footer><div class="in">
+  <div>아산스테이 | 충남 아산 감성 독채 4곳<br>체크인 16시 · 체크아웃 11시 · 셀프 체크인</div>
+  <div>인스타그램 @stay_asan</div>
+</div></footer>
 
 <script>
-const T={
- ko:{intro:"머무는 숙소를 선택하세요.",
-  m_area:"서울 송파구, 잠실",m_tag:"그림이 걸린, 갤러리 같은 집.",m_f1:"삼전역 도보 10분",m_f2:"최대 8명, 퀸베드 4개",m_f3:"무료 주차 1대",m_f4:"세탁기·건조기 자유 이용",
-  d_area:"서울 강남구, 대치동",d_tag:"강남의 모든 일정이 가까워지는 곳.",d_f1:"한티역 도보 10분",d_f2:"최대 6명, 퀸베드 3개",d_f3:"인근 유료주차장 이용",d_f4:"장기 투숙 혜택",
-  y_area:"서울 관악구, 신림동",y_tag:"서울의 하루가 따뜻하게 머무는 곳.",y_f1:"당곡역 도보 7분 · 신림역 도보 10분",y_f2:"최대 6명, 침대 3개 + 소파베드",y_f3:"인근 유료·공영 주차장 이용",y_f4:"전용 출입구 · 짐 보관 가능",
-  guide:"숙소 안내 보기",airbnb:"에어비앤비에서 보기",contact:"문의는 예약하신 사이트의 메시지로 보내 주세요."},
- en:{intro:"Choose the home you’re staying at.",
-  m_area:"Jamsil, Songpa-gu, Seoul",m_tag:"A gallery-like home in Jamsil.",m_f1:"10 min walk to Samjeon Station",m_f2:"Up to 8 guests, 4 queen beds",m_f3:"1 free parking space",m_f4:"Washer & dryer, free to use",
-  d_area:"Daechi-dong, Gangnam-gu, Seoul",d_tag:"Everything in Gangnam, close at hand.",d_f1:"10 min walk to Hanti Station",d_f2:"Up to 6 guests, 3 queen beds",d_f3:"Paid parking nearby",d_f4:"Long-stay benefits",
-  y_area:"Sillim-dong, Gwanak-gu, Seoul",y_tag:"Where your day in Seoul stays warm.",y_f1:"7 min walk to Danggok Station · 10 min to Sillim",y_f2:"Up to 6 guests, 3 beds + sofa bed",y_f3:"Paid & public parking nearby",y_f4:"Private entrance · Luggage storage",
-  guide:"Open guest guide",airbnb:"View on Airbnb",contact:"For questions, message us on the site you booked with."},
- ja:{intro:"ご滞在のお宿をお選びください。",
-  m_area:"ソウル松坡区・蚕室",m_tag:"絵が飾られた、ギャラリーのような家。",m_f1:"サムジョン駅から徒歩10分",m_f2:"最大8名、クイーンベッド4台",m_f3:"無料駐車場1台",m_f4:"洗濯機・乾燥機ご自由にどうぞ",
-  d_area:"ソウル江南区・大峙洞",d_tag:"江南のすべての予定が近くなる場所。",d_f1:"ハンティ駅から徒歩10分",d_f2:"最大6名、クイーンベッド3台",d_f3:"近くの有料駐車場をご利用ください",d_f4:"長期滞在特典",
-  y_area:"ソウル冠岳区・新林洞",y_tag:"ソウルの一日が、あたたかく落ち着く場所。",y_f1:"堂谷駅から徒歩7分・新林駅から徒歩10分",y_f2:"最大6名、ベッド3台＋ソファベッド",y_f3:"近くの有料・公営駐車場をご利用ください",y_f4:"専用出入口・荷物お預かり可",
-  guide:"宿のご案内を見る",airbnb:"Airbnbで見る",contact:"ご質問はご予約サイトのメッセージからお送りください。"},
- zh:{intro:"请选择您入住的房源。",
-  m_area:"首尔松坡区 · 蚕室",m_tag:"挂满画作、如画廊般的家。",m_f1:"步行10分钟至三田站",m_f2:"最多8人，4张大床",m_f3:"免费停车位1个",m_f4:"洗衣机、烘干机可自由使用",
-  d_area:"首尔江南区 · 大峙洞",d_tag:"江南的每个行程，近在咫尺。",d_f1:"步行10分钟至韩亭站",d_f2:"最多6人，3张大床",d_f3:"可使用附近收费停车场",d_f4:"长住优惠",
-  y_area:"首尔冠岳区 · 新林洞",y_tag:"让首尔的一天温暖停留的地方。",y_f1:"步行7分钟至堂谷站 · 10分钟至新林站",y_f2:"最多6人，3张床＋沙发床",y_f3:"可使用附近收费・公营停车场",y_f4:"独立出入口 · 可寄放行李",
-  guide:"查看入住指南",airbnb:"在Airbnb查看",contact:"如有疑问，请通过您预订的平台发送消息。"}
+var S={
+ asan:{n:'아산스테이',k:'한옥독채',tag:'서까래가 드러난 한옥 감성 독채',q:'한옥의 결을<br>그대로 누리는 하루.',
+  p:['서까래가 드러난 한옥 감성의 독채입니다. 집 전체를 우리 일행만 쓰고, 방에는 안마의자도 있어요.'],
+  f:[['10분','천안아산역 차로'],['주차 가능','집 앞'],['한옥','아산에서 서까래 감성']],
+  nid:'1267830077',air:'1278042483856408339',img:6},
+ onyang:{n:'스테이온양',k:'감성독채',tag:'온양온천 10분, 호텔식 침구의 감성 독채',q:'온천 다녀와<br>포근하게 쉬는 집.',
+  p:['온양온천까지 차로 10분, 호텔식 침구로 푹 쉬어 가는 감성 독채입니다.','집 전체를 우리 일행만 쓰는 독채예요.'],
+  f:[['10분','온양온천 차로'],['10분','천안아산역 차로'],['주차 가능','집 앞']],
+  nid:'2015235239',air:'1742545922720089214',img:6},
+ stayel:{n:'스테이엘',k:'신축독채',tag:'햇살 가득한 신축 독채, 마당',q:'햇살이 드는<br>새 집의 아침.',
+  p:['햇살이 가득 들어오는 신축 독채입니다. 마당이 있어요.','집 전체를 우리 일행만 쓰는 독채예요.'],
+  f:[['10분','천안아산역 차로'],['주차 가능','집 앞'],['마당','신축 독채']],
+  nid:'2018332597',air:'1581623562599095416',img:3},
+ wollang:{n:'월랑스테이',k:'저수지 옆 독채',tag:'월랑저수지 옆 조용한 독채, 마당',q:'저수지 옆에서<br>조용히 보내는 하루.',
+  p:['월랑저수지 옆에 자리한 조용한 독채입니다. 마당이 있어요.','집 전체를 우리 일행만 쓰는 독채예요.'],
+  f:[['15분','천안아산역 차로'],['주차 가능','집 앞'],['마당','저수지 옆']],
+  nid:'2004122440',air:'1497598028976016354',img:5}
 };
-const FL={"ko": "<svg viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><g transform=\"rotate(33.69 15 10)\"><path d=\"M10 10a5 5 0 0 1 10 0z\" fill=\"#CD2E3A\"/><path d=\"M10 10a5 5 0 0 0 10 0z\" fill=\"#0047A0\"/><circle cx=\"12.5\" cy=\"10\" r=\"2.5\" fill=\"#CD2E3A\"/><circle cx=\"17.5\" cy=\"10\" r=\"2.5\" fill=\"#0047A0\"/></g><g transform=\"rotate(33.690067525979785 5.3 3.6)\" fill=\"#000\"><rect x=\"3.20\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/><rect x=\"4.50\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/><rect x=\"5.80\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/></g><g transform=\"rotate(33.690067525979785 24.7 16.4)\" fill=\"#000\"><rect x=\"22.60\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/><rect x=\"23.90\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/><rect x=\"25.20\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/></g><g transform=\"rotate(-33.690067525979785 24.7 3.6)\" fill=\"#000\"><rect x=\"22.60\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/><rect x=\"23.90\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/><rect x=\"25.20\" y=\"1.2000000000000002\" width=\"0.75\" height=\"4.8\"/></g><g transform=\"rotate(-33.690067525979785 5.3 16.4)\" fill=\"#000\"><rect x=\"3.20\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/><rect x=\"4.50\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/><rect x=\"5.80\" y=\"13.999999999999998\" width=\"0.75\" height=\"4.8\"/></g></svg>", "en": "<svg viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><rect y=\"0.00\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"3.08\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"6.15\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"9.23\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"12.31\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"15.38\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect y=\"18.46\" width=\"30\" height=\"1.54\" fill=\"#B22234\"/><rect width=\"13\" height=\"10.77\" fill=\"#3C3B6E\"/><circle cx=\"1.40\" cy=\"1.50\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"3.95\" cy=\"1.50\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"6.50\" cy=\"1.50\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"9.05\" cy=\"1.50\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"11.60\" cy=\"1.50\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"1.40\" cy=\"4.10\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"3.95\" cy=\"4.10\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"6.50\" cy=\"4.10\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"9.05\" cy=\"4.10\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"11.60\" cy=\"4.10\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"1.40\" cy=\"6.70\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"3.95\" cy=\"6.70\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"6.50\" cy=\"6.70\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"9.05\" cy=\"6.70\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"11.60\" cy=\"6.70\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"1.40\" cy=\"9.30\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"3.95\" cy=\"9.30\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"6.50\" cy=\"9.30\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"9.05\" cy=\"9.30\" r=\"0.5\" fill=\"#fff\"/><circle cx=\"11.60\" cy=\"9.30\" r=\"0.5\" fill=\"#fff\"/></svg>", "ja": "<svg viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#fff\"/><circle cx=\"15\" cy=\"10\" r=\"6\" fill=\"#BC002D\"/></svg>", "zh": "<svg viewBox=\"0 0 30 20\" aria-hidden=\"true\"><rect width=\"30\" height=\"20\" fill=\"#DE2910\"/><polygon fill=\"#FFDE00\" points=\"5.00,2.00 5.67,4.07 7.85,4.07 6.09,5.35 6.76,7.43 5.00,6.15 3.24,7.43 3.91,5.35 2.15,4.07 4.33,4.07\"/><polygon fill=\"#FFDE00\" points=\"9.14,2.51 9.62,1.97 9.25,1.34 9.91,1.63 10.39,1.08 10.33,1.80 11.00,2.09 10.29,2.25 10.22,2.97 9.85,2.35\"/><polygon fill=\"#FFDE00\" points=\"11.01,4.14 11.66,3.82 11.56,3.10 12.07,3.62 12.72,3.30 12.38,3.95 12.88,4.47 12.17,4.34 11.83,4.99 11.73,4.27\"/><polygon fill=\"#FFDE00\" points=\"11.04,6.73 11.76,6.70 11.96,6.00 12.21,6.68 12.94,6.66 12.37,7.10 12.62,7.79 12.01,7.38 11.44,7.83 11.64,7.13\"/><polygon fill=\"#FFDE00\" points=\"9.22,8.38 9.90,8.63 10.35,8.06 10.32,8.79 11.00,9.05 10.30,9.24 10.26,9.96 9.87,9.36 9.16,9.55 9.62,8.98\"/></svg>"};
-const box=document.getElementById('langsel'), cur=document.getElementById('langcur');
-function apply(l){
-  const d=T[l]||T.ko;
-  document.documentElement.lang={ko:'ko',en:'en',ja:'ja',zh:'zh-CN'}[l]||'ko';
-  document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(d[k])el.textContent=d[k];});
-  cur.innerHTML=FL[l]||FL.ko;
-  box.querySelectorAll('[data-l]').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-checked',on);});
-  box.classList.remove('open');
-  try{localStorage.setItem('staywith-lang',l);}catch(e){}
+var order=['asan','onyang','stayel','wollang'];
+function u(n){return '/'+n+'.jpg'}
+function main(id){return (id==='onyang'||id==='wollang')?id+'-main':(id==='stayel'?'stayel-2':id+'-1')}
+function stay(id){
+  var s=S[id],g='',i;
+  for(i=1;i<=s.img;i++) g+='<div style="background-image:url('+u(id+'-'+i)+')"></div>';
+  var more='';order.filter(function(x){return x!==id}).forEach(function(x){more+='<a href="#/'+x+'" style="background-image:url('+u(main(x))+')"><span class="serif">'+S[x].n+'</span></a>'});
+  var facts='';s.f.forEach(function(f){facts+='<div><b class="serif">'+f[0]+'</b><span>'+f[1]+'</span></div>'});
+  var ps='';s.p.forEach(function(t){ps+='<p>'+t+'</p>'});
+  return '<div class="shero" style="background-image:url('+u(main(id))+')"><div class="in"><div class="k serif">'+s.k+'</div><h1 class="serif">'+s.n+'</h1><p>'+s.tag+'</p></div></div>'
+   +'<div class="facts">'+facts+'</div>'
+   +'<section><a class="back" href="#/">← 숙소 4곳</a><div class="intro"><p class="q serif">'+s.q+'</p><div>'+ps+'</div></div></section>'
+   +'<div class="gal">'+g+'</div>'
+   +'<div class="book"><h2 class="serif">'+s.n+'에서<br>하루 보내기</h2><div class="bk"><a class="btn n" href="https://m.place.naver.com/accommodation/'+s.nid+'/home">네이버 예약</a></div><div class="coupon">평일 여행엔 네이버 예약 2만원 할인쿠폰도 챙기세요 (플레이스에서 알림받기 후 다운로드)<br>빈 날짜는 네이버 예약 화면에서 확인해 주세요. 2인 기준이며 인원별 요금은 예약 화면에서 확인할 수 있어요.</div></div>'
+   +'<div class="more">'+more+'</div>';
 }
-let start='';
-try{start=localStorage.getItem('staywith-lang')||'';}catch(e){}
-if(!T[start]){const n=(navigator.language||'').toLowerCase();start=n.startsWith('ko')?'ko':n.startsWith('ja')?'ja':n.startsWith('zh')?'zh':'en';}
-apply(start);
-cur.addEventListener('click',e=>{e.stopPropagation();box.classList.toggle('open');});
-box.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
-document.addEventListener('click',e=>{if(!box.contains(e.target))box.classList.remove('open');});
+function route(){
+  var h=(location.hash||'#/').replace('#/','');
+  var home=document.getElementById('v-home'),st=document.getElementById('v-stay');
+  if(S[h]){home.classList.remove('on');st.classList.add('on');st.innerHTML=stay(h);scrollTo(0,0);}
+  else{st.classList.remove('on');home.classList.add('on');st.innerHTML='';
+    if(h==='day'||h==='book'){setTimeout(function(){var e=document.getElementById(h);e&&e.scrollIntoView()},30)}else scrollTo(0,0);}
+  document.getElementById('hd').classList.toggle('solid',scrollY>40);
+}
+addEventListener('hashchange',route);
+addEventListener('scroll',function(){var solid=scrollY>40&&!(document.getElementById('v-home').classList.contains('on')&&scrollY<innerHeight-80);document.getElementById('hd').classList.toggle('solid',solid)});
+route();
 </script>
 </body>
 </html>
