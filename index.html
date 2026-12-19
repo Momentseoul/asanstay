@@ -10,11 +10,14 @@
 <meta property="og:image" content="https://asanstay.com/asan-1.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:'GGBatang';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Batang_Regular.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'GGTitle';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2410-3@1.0/Title_Medium.woff') format('woff');font-weight:500;font-display:swap}
+</style><style>
 :root{--bg:#f4efe6;--ink:#1c1916;--mute:#7b7168;--line:#dcd3c5;--dark:#1c1916;--cream:#f4efe6}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "Noto Serif KR","Malgun Gothic",serif;font-weight:300}
-.serif{font-family:"Cormorant Garamond","Noto Serif KR",Georgia,serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 "GGBatang","Noto Serif KR","Malgun Gothic",serif;font-weight:400}
+.serif{font-family:"Cormorant Garamond","GGTitle","Noto Serif KR",Georgia,serif;font-weight:500}
 a{color:inherit;text-decoration:none}
 .draft{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:50;background:#1c1916;color:#fff;font:12px/1 sans-serif;padding:8px 14px;border-radius:99px;opacity:.92;white-space:nowrap}
 header{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;color:#fff;transition:.3s}
@@ -118,8 +121,46 @@ footer .in{border-top:1px solid #3a342d;padding-top:26px;display:flex;justify-co
 .mhead{display:none;background:#1c1916;padding:74px 5vw 16px;color:#fff}
 .split:after{content:"";position:absolute;z-index:3;left:0;right:0;top:0;height:46%;background:linear-gradient(to bottom,rgba(15,10,6,.55),rgba(15,10,6,0));pointer-events:none}
 .split{position:relative}
-.mhead h1{font-weight:400;font-size:24px;line-height:1.25;margin:0}
-</style>
+.mhead h1{font-weight:500;font-size:24px;line-height:1.25;margin:0}.mhead h1 i{font-style:normal}
+/* ===== 컴퓨터 화면 글씨 확대 ===== */
+@media(min-width:821px){
+  body{font-size:18px;font-weight:400;word-break:keep-all}
+  .logo{font-size:26px}
+  .nav{gap:34px;font-size:18px}
+  .panel .no{font-size:16px}
+  .panel h2{font-size:clamp(32px,3.2vw,50px)}
+  .panel .sub{font-size:18px;max-width:380px;line-height:1.6;opacity:1}
+  .panel .go{font-size:17px;margin-top:18px;opacity:1}
+  .headline h1{font-size:clamp(40px,4.8vw,72px)}
+  .headline p{font-size:20px}
+  .sh h2{font-size:clamp(34px,3.6vw,50px)}
+  .sh small{font-size:16px}
+  .btn{font-size:18px;padding:14px 28px;min-height:54px}
+  .coupon{font-size:16px}
+  .cta h2{font-size:clamp(40px,5vw,68px);font-weight:400}
+  footer{font-size:16px}
+  .shero .k{font-size:17px}
+  .shero h1{font-size:clamp(44px,5.6vw,76px)}
+  .shero p{font-size:21px;max-width:640px}
+  .facts b{font-size:32px}
+  .facts span{font-size:17px}
+  .intro .q{font-size:clamp(34px,3.8vw,52px)}
+  .intro p{font-size:19px;line-height:1.9}
+  .book h2{font-size:clamp(36px,4vw,56px);font-weight:400}
+  .more a span{font-size:26px}
+  .back{font-size:17px}
+}
+@media(min-width:821px){
+  .panel h2{font-size:clamp(28px,2.7vw,40px);font-weight:500;white-space:nowrap}
+  .panel .tx{padding-bottom:7vh}
+  .panel .sub{min-height:3.3em;font-size:18px;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+  .panel .go{text-shadow:0 1px 10px rgba(0,0,0,.75)}
+  .panel .no{text-shadow:0 1px 8px rgba(0,0,0,.7)}
+  .panel:before{background:linear-gradient(to top,rgba(15,10,6,.9),rgba(15,10,6,.55) 38%,rgba(15,10,6,.12) 62%,rgba(15,10,6,.28))}
+  .panel h2,.headline h1,.shero h1,.cta h2,.book h2,.intro .q,.sh h2,.facts b{font-weight:500}
+  .intro p,.coupon,footer,.facts span,.shero p{font-weight:400}
+  .headline h1 i,.intro .q,.hero h1 i{font-style:normal}
+}</style>
 </head>
 <body>
 <header id="hd">
