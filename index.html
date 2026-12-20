@@ -313,7 +313,7 @@ body.stayv header{background:rgba(250,247,241,.97);color:var(--ink);border-botto
   <div class="cta" id="book">
     <h2 class="serif">다음 주말은<br>아산에서.</h2>
     <a class="btn n" href="#/">숙소 4곳 보기</a> <a class="btn" href="https://www.instagram.com/stay_asan/">DM 문의</a>
-    <div class="coupon">평일 여행엔 네이버 예약 2만원 할인쿠폰도 챙기세요 (플레이스에서 알림받기 후 다운로드)</div>
+    <div class="coupon">네이버 예약 2만원 할인쿠폰도 챙기세요 (20만원 이상 결제 시 사용, 플레이스에서 알림받기 후 다운로드)</div>
   </div>
 </div>
 
@@ -374,7 +374,7 @@ function faq(id,nurl){var s=S[id],x=s.x,q=[
  ['주차는 어떻게 하나요?',x.park+' 주차할 수 있어요.'],
  ['위치는 어디인가요?',s.loc+'입니다. 자세한 위치와 길 안내는 네이버 플레이스에서 볼 수 있어요.'],
  ['예약은 어디서 하나요? 취소하면 환불받을 수 있나요?','예약과 결제는 네이버 예약에서 진행돼요. '+(x.refund||'취소와 환불 기준은 예약 화면에 안내된 규정을 따릅니다.')],
- ['할인 방법이 있나요?','평일 여행엔 네이버 예약 2만원 할인쿠폰도 챙기세요. 네이버 플레이스에서 알림받기 후 다운로드하시면 됩니다.']
+ ['할인 방법이 있나요?','네이버 예약 2만원 할인쿠폰도 챙기세요. 20만원 이상 결제 시 사용할 수 있고, 네이버 플레이스에서 알림받기 후 다운로드하시면 됩니다.']
  ],h='';
  q.forEach(function(a){h+='<details><summary>'+a[0]+'</summary><p>'+a[1]+'</p></details>'});return h}
 function stay(id){
@@ -385,7 +385,7 @@ function stay(id){
   var more='';order.filter(function(x){return x!==id}).forEach(function(x){more+='<a href="#/'+x+'" style="background-image:url('+u(main(x))+')"><span class="serif">'+S[x].n+'</span></a>'});
   var facts='';s.f.forEach(function(f){facts+='<div><b class="serif">'+f[0]+'</b><span>'+f[1]+'</span></div>'});
   var ps='';s.p.forEach(function(t){ps+='<p>'+t+'</p>'});
-  var coupon='평일 여행엔 네이버 예약 2만원 할인쿠폰도 챙기세요 (플레이스에서 알림받기 후 다운로드)';
+  var coupon='네이버 예약 2만원 할인쿠폰도 챙기세요 (20만원 이상 결제 시 사용, 플레이스에서 알림받기 후 다운로드)';
   var nurl='https://m.place.naver.com/accommodation/'+s.nid+'/home';
   return '<div class="sd">'
    +'<div class="galwrap"><a class="gback" href="#/" aria-label="숙소 4곳으로 돌아가기">‹</a><div class="gal2 g'+show+'">'+g+'</div><button class="gcount" onclick="openLb(0)">사진 '+n+'장 보기</button></div>'
